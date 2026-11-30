@@ -132,5 +132,7 @@ const trajetoria = await conteudoPagina("trajetoria");
 
 <script>
   import { iniciarCarrossel } from "../lib/carrossel";
+  import { iniciarContagem } from "../lib/contagem";
   iniciarCarrossel(document.querySelector<HTMLElement>("#servicos")!);
+  iniciarContagem(document.querySelectorAll<HTMLElement>(".numeros dd"));
 </script>

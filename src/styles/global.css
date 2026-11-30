@@ -1073,6 +1073,7 @@
     }
   }
 
+  /* Número em destaque, com a legenda embaixo (no HTML o termo vem antes). */
   .numeros {
     display: grid;
     gap: 1rem;
@@ -1080,6 +1081,7 @@
     > div {
       display: flex;
       flex-direction: column-reverse;
+      gap: 0.25rem;
       padding: 1.5rem;
       background: var(--azul);
       color: var(--branco);
@@ -1090,12 +1092,15 @@
       margin: 0;
       color: var(--amarelo);
       font-family: var(--fonte-titulo);
-      font-size: 3rem;
-      line-height: 1.2;
+      font-size: clamp(3.75rem, 3rem + 2vw, 4.5rem);
+      line-height: 1.15;
     }
 
     dt {
-      font-size: 0.95rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-wrap: balance;
     }
   }
 
