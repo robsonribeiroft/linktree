@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { conteudoPagina } from "../lib/servicos";
+
+const { dados, Content } = await conteudoPagina("privacidade");
+---
+
+<Base titulo={`${dados.titulo} | Vitória Lisboa`} descricao={dados.descricao!}>
+  <article class="contenedor legal texto">
+    <h1>{dados.titulo}</h1>
+    <Content />
+  </article>
+</Base>

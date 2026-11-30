@@ -1,0 +1,45 @@
+---
+import logo from "../assets/imagens/logo-branca.svg?url";
+import { caminho, listarServicos } from "../lib/servicos";
+
+interface Props {
+  abertura?: "azul" | "marca";
+}
+const { abertura } = Astro.props;
+
+const atual = Astro.url.pathname;
+const links = [
+  ...(await listarServicos())
+    .filter((s) => s.data.temPagina)
+    .map((s) => ({ href: caminho(s), texto: s.data.tituloMenu })),
+  { href: "/#sobre", texto: "Sobre" },
+];
+---
+
+<header class:list={["topo", abertura && "topo--sobre", abertura === "marca" && "topo--marca"]}>
+  <div class="topo__linha contenedor">
+    <a class="topo__marca" href="/">
+      <img src={logo} alt="Vitória Lisboa, CRP 11/09635 – início" width="196" height="36" />
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <button class="topo__botao" type="button" popovertarget="menu">
+        <span class="topo__icone" aria-hidden="true"></span>
+        Menu
+      </button>
+      <ul id="menu" class="topo__menu" popover="auto">
+        {links.map((l) => (
+          <li><a href={l.href} aria-current={atual === l.href ? "page" : undefined}>{l.texto}</a></li>
+        ))}
+        <li><a class="botao botao--amarelo topo__contato" href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { iniciarMenu, iniciarEstadoDoTopo, iniciarMarca } from "../lib/cabecalho";
+  const topo = document.querySelector<HTMLElement>(".topo")!;
+  iniciarMenu(topo);
+  iniciarEstadoDoTopo(topo);
+  iniciarMarca(topo);
+</script>

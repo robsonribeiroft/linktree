@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base titulo="Página não encontrada | Vitória Lisboa" descricao="A página procurada não existe." indexar={false} abertura="azul">
+  <section class="abertura abertura--servico fundo-azul" aria-labelledby="titulo">
+    <div class="contenedor">
+      <div class="abertura__texto">
+        <h1 id="titulo">Página não encontrada</h1>
+        <p class="abertura__apoio">O endereço pode ter mudado. Volte ao início ou veja os serviços.</p>
+        <p class="acoes">
+          <a class="botao botao--amarelo" href="/">Ir para o início</a>
+          <a class="botao botao--contorno" href="/#servicos">Ver serviços</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import { render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
+import Ficha from "../components/Ficha.astro";
+import grafismo from "../assets/imagens/grafismo-sobre-azul.webp";
+import { paginaDeServico } from "../lib/dados-estruturados";
+import { listarServicos, type Servico } from "../lib/servicos";
+
+export async function getStaticPaths() {
+  return (await listarServicos())
+    .filter((s) => s.data.temPagina)
+    .map((s) => ({ params: { servico: s.id }, props: { servico: s } }));
+}
+
+const { servico } = Astro.props as { servico: Servico };
+const { data } = servico;
+const { Content, headings } = await render(servico);
+const indice = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, texto: h.text })),
+  ...(data.perguntas.length ? [{ id: "perguntas-frequentes", texto: "Perguntas frequentes" }] : []),
+  { id: "contato", texto: "Contato" },
+];
+---
+
+<Base
+  titulo={data.tituloSeo ?? `${data.titulo} | Vitória Lisboa`}
+  descricao={data.descricaoSeo ?? data.resumo}
+  imagem={`/og/${servico.id}.png`}
+  grafo={paginaDeServico(servico)}
+  servico={servico.id}
+  mensagemWhatsapp={data.mensagemWhatsapp}
+  abertura="azul"
+>
+  <section id="apresentacao" class="abertura abertura--servico fundo-azul" aria-labelledby="titulo">
+    <Image class="grafismo grafismo--servico" src={grafismo} alt="" widths={[360, 520, 760, 900]} sizes="(min-width: 60rem) 32rem, 18rem" quality={55} loading="eager" />
+    <div class="contenedor">
+      <div class="abertura__texto">
+        <nav class="trilha" aria-label="Você está em">
+          <ol>
+            <li><a href="/">Início</a></li>
+            <li><a href="/#servicos">Serviços</a></li>
+            <li aria-current="page">{data.tituloMenu}</li>
+          </ol>
+        </nav>
+        <h1 id="titulo">{data.titulo}</h1>
+        {data.chamada && <p class="abertura__apoio">{data.chamada}</p>}
+        <Ficha itens={data.ficha} class="ficha--abertura" />
+        <p class="acoes">
+          <BotaoWhatsapp mensagem={data.mensagemWhatsapp} />
+          <a class="botao botao--contorno" href="#contato">Enviar mensagem</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor pagina">
+    <nav class="indice" aria-labelledby="indice-titulo">
+      <p id="indice-titulo">Nesta página</p>
+      <ul>
+        {indice.map((i) => <li><a href={`#${i.id}`}>{i.texto}</a></li>)}
+      </ul>
+    </nav>
+    <div class="pagina__conteudo">
+      <article class="texto">
+        <Content />
+      </article>
+      {data.perguntas.length > 0 && (
+        <section class="perguntas" aria-labelledby="perguntas-frequentes">
+          <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+          {data.perguntas.map((p) => (
+            <details class="expansivel">
+              <summary>{p.pergunta}</summary>
+              <p>{p.resposta}</p>
+            </details>
+          ))}
+        </section>
+      )}
+    </div>
+  </div>
+</Base>

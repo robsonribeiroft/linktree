@@ -1,0 +1,113 @@
+---
+import { Image, Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
+import Ficha from "../components/Ficha.astro";
+import foto from "../assets/imagens/vitoria-lisboa.jpg";
+import grafismoSobreAzul from "../assets/imagens/grafismo-sobre-azul.webp";
+import grafismoSobreClaro from "../assets/imagens/grafismo-sobre-claro.webp";
+import logoBranca from "../assets/imagens/logo-branca.svg?url";
+import { SITE } from "../config/site";
+import { caminho, conteudoPagina, listarServicos } from "../lib/servicos";
+
+const servicos = await listarServicos();
+const cursos = servicos.find((s) => s.id === "cursos-e-palestras")!;
+const sobre = await conteudoPagina("sobre");
+const trajetoria = await conteudoPagina("trajetoria");
+---
+
+<Base titulo="Vitória Lisboa | Psicóloga: supervisão, perícia e avaliação" descricao={SITE.descricao} abertura="marca">
+  <section id="inicio" class="abertura abertura--inicio fundo-azul" aria-labelledby="inicio-titulo">
+    <Image class="grafismo grafismo--abertura" src={grafismoSobreAzul} alt="" widths={[360, 520, 760, 900]} sizes="(min-width: 60rem) 36rem, 18rem" quality={55} loading="eager" fetchpriority="low" />
+    <div class="contenedor abertura__grade">
+      <div class="abertura__texto">
+        <img class="abertura__marca" src={logoBranca} alt="Vitória Lisboa, CRP 11/09635" width="416" height="77" />
+        <h1 id="inicio-titulo">
+          <span class="abertura__titulacao">{SITE.titulacao}</span><span class="somente-leitor"> · </span>Supervisão, perícia e avaliação psicológica
+        </h1>
+        <p class="abertura__apoio">Supervisão para profissionais, avaliação psicológica e perícia, incluindo TEA e TDAH, e psicoterapia on-line para pessoas adultas.</p>
+        <p>
+          <a class="botao botao--delineado" href="#contato">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5Z" />
+            </svg>
+            Entrar em contato
+          </a>
+        </p>
+      </div>
+      <div class="abertura__foto">
+        <Picture
+          src={foto}
+          alt="Vitória Lisboa sorrindo em uma área arborizada"
+          widths={[320, 480, 600, 720]}
+          sizes="(min-width: 60rem) 24rem, 14rem"
+          width={720}
+          height={900}
+          fit="cover"
+          position="top"
+          formats={["avif"]}
+          fallbackFormat="webp"
+          quality={60}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+    <a class="descer" href="#servicos">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+      <span class="somente-leitor">Ver os serviços</span>
+    </a>
+  </section>
+
+  <section id="servicos" class="secao fundo-cinza" aria-labelledby="servicos-titulo">
+    <div class="contenedor">
+      <h2 id="servicos-titulo">Serviços</h2>
+      <ol class="cartoes">
+        {servicos.map((s) => (
+          <li class="cartao">
+            <h3>{s.data.titulo}</h3>
+            <p>{s.data.resumo}</p>
+            <Ficha itens={s.data.ficha} />
+            <a class="cartao__link" href={caminho(s)}>
+              <span class="cartao__rotulo">Saiba mais</span><span class="somente-leitor"> sobre {s.data.titulo}</span>
+              <span class="cartao__seta" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
+    <Image class="grafismo grafismo--sobre" src={grafismoSobreClaro} alt="" widths={[300, 520]} sizes="18rem" quality={55} loading="lazy" />
+    <div class="contenedor sobre__grade">
+      <div class="texto">
+        <h2 id="sobre-titulo">{sobre.dados.titulo}</h2>
+        <sobre.Content />
+        <details class="expansivel" id="formacao">
+          <summary>{trajetoria.dados.titulo}</summary>
+          <div class="texto">
+            <trajetoria.Content />
+          </div>
+        </details>
+      </div>
+      <dl class="numeros">
+        <div><dt>anos no SUS e no SUAS</dt><dd>10+</dd></div>
+        <div><dt>equipes de saúde indígena coordenadas (DSEI/CE, 2019–2025)</dt><dd>28</dd></div>
+        <div><dt>etnias acompanhadas nos territórios (DSEI/CE, 2019–2025)</dt><dd>15</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="cursos-e-palestras" class="secao fundo-amarelo" aria-labelledby="cursos-titulo">
+    <div class="contenedor faixa">
+      <div>
+        <h2 id="cursos-titulo">{cursos.data.titulo}</h2>
+        <p>{cursos.data.resumo}</p>
+      </div>
+      <BotaoWhatsapp mensagem={cursos.data.mensagemWhatsapp} texto="Consultar pelo WhatsApp" class="botao--azul" />
+    </div>
+  </section>
+</Base>

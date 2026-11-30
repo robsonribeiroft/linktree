@@ -1,0 +1,19 @@
+---
+// Informações do serviço em rótulo e valor: texto simples, sem aparência de botão.
+interface Props {
+  itens: { rotulo: string; valor: string }[];
+  class?: string;
+}
+const { itens, class: classe } = Astro.props;
+---
+
+{itens.length > 0 && (
+  <dl class:list={["ficha", classe]}>
+    {itens.map((i) => (
+      <div>
+        <dt>{i.rotulo}</dt>
+        <dd>{i.valor}</dd>
+      </div>
+    ))}
+  </dl>
+)}

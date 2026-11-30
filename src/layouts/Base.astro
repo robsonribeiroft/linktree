@@ -1,0 +1,88 @@
+---
+import { Font } from "astro:assets";
+import "../styles/global.css";
+import Cabecalho from "../components/Cabecalho.astro";
+import Contato from "../components/Contato.astro";
+import Rodape from "../components/Rodape.astro";
+import { SITE } from "../config/site";
+import { pessoa, website } from "../lib/dados-estruturados";
+import { listarServicos } from "../lib/servicos";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  imagem?: string;
+  grafo?: object[];
+  servico?: string;
+  mensagemWhatsapp?: string;
+  indexar?: boolean;
+  /** "azul": a página começa com seção azul, sob o cabeçalho transparente.
+      "marca": idem, e a logo grande da seção migra para o cabeçalho na rolagem. */
+  abertura?: "azul" | "marca";
+}
+
+const {
+  titulo,
+  descricao,
+  imagem = "/og/inicio.png",
+  grafo = [],
+  servico,
+  mensagemWhatsapp,
+  indexar = true,
+  abertura,
+} = Astro.props;
+
+const canonica = new URL(Astro.url.pathname, SITE.url).href;
+const imagemAbsoluta = new URL(imagem, SITE.url).href;
+const servicos = await listarServicos();
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [pessoa(servicos), website(), ...grafo],
+}).replace(/</g, "\\u003c");
+
+// Pré-carrega as próximas páginas quando a pessoa demonstra intenção de clicar.
+const especulacao = JSON.stringify({
+  prerender: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="robots" content={indexar ? "index, follow, max-image-preview:large" : "noindex"} />
+    {indexar && <link rel="canonical" href={canonica} />}
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#0e124d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagemAbsoluta} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titulo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Font cssVariable="--fonte-titulo" preload />
+    <Font cssVariable="--fonte-texto" preload />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+    <script is:inline type="speculationrules" set:html={especulacao} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho abertura={abertura} />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+      <Contato servico={servico} mensagemWhatsapp={mensagemWhatsapp} />
+    </main>
+    <Rodape />
+  </body>
+</html>

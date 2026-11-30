@@ -1,0 +1,101 @@
+---
+import { FORMULARIO, linkWhatsapp } from "../config/site";
+import { listarServicos } from "../lib/servicos";
+import BotaoWhatsapp from "./BotaoWhatsapp.astro";
+
+interface Props {
+  servico?: string;
+  mensagemWhatsapp?: string;
+}
+const { servico, mensagemWhatsapp } = Astro.props;
+const servicos = await listarServicos();
+const ativo = Boolean(FORMULARIO.endpoint && FORMULARIO.turnstileSiteKey);
+---
+
+<section id="contato" class="secao fundo-azul contato" aria-labelledby="contato-titulo">
+  <div class="contenedor contato__grade">
+    <div class="contato__texto">
+      <h2 id="contato-titulo">Vamos conversar</h2>
+      <p>Escolha o caminho que preferir: mensagem direta pelo WhatsApp ou o formulário.</p>
+      <BotaoWhatsapp mensagem={mensagemWhatsapp} />
+    </div>
+
+    <form
+      class="formulario"
+      method="post"
+      action={FORMULARIO.endpoint || undefined}
+      data-turnstile={FORMULARIO.turnstileSiteKey}
+      data-ativo={ativo ? "sim" : "nao"}
+      aria-labelledby="formulario-titulo"
+    >
+      <h3 id="formulario-titulo">Envie uma mensagem</h3>
+      <noscript>
+        <p class="formulario__aviso">O formulário precisa de JavaScript. <a href={linkWhatsapp(mensagemWhatsapp)}>Use o WhatsApp</a>.</p>
+        <style>.formulario > :not(h3, noscript) { display: none; }</style>
+      </noscript>
+      <p class="formulario__aviso" id="aviso-sigilo">
+        <strong>Não envie</strong> dados de processos nem informações de saúde. Campos sem a indicação “opcional” são obrigatórios.
+      </p>
+
+      <div class="campo">
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" required maxlength="100" enterkeyhint="next" aria-describedby="erro-nome" />
+        <p class="campo__erro" id="erro-nome"></p>
+      </div>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="erro-email" />
+        <p class="campo__erro" id="erro-email"></p>
+      </div>
+      <div class="campo">
+        <label for="whatsapp">WhatsApp <span class="campo__opcional">(opcional)</span></label>
+        <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" maxlength="30" enterkeyhint="next" aria-describedby="erro-whatsapp" />
+        <p class="campo__erro" id="erro-whatsapp"></p>
+      </div>
+      <div class="campo">
+        <label for="servico">Serviço de interesse</label>
+        <select id="servico" name="servico" required aria-describedby="erro-servico">
+          <option value="">Selecione</option>
+          {servicos.map((s) => <option value={s.id} selected={s.id === servico}>{s.data.titulo}</option>)}
+          <option value="outro">Outro assunto</option>
+        </select>
+        <p class="campo__erro" id="erro-servico"></p>
+      </div>
+      <div class="campo">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required maxlength="2000" enterkeyhint="enter" aria-describedby="aviso-sigilo erro-mensagem"></textarea>
+        <p class="campo__erro" id="erro-mensagem"></p>
+      </div>
+
+      <!-- Campo-armadilha contra robôs: deve ficar vazio. -->
+      <div class="armadilha" aria-hidden="true">
+        <label for="campo_extra">Não preencha</label>
+        <input id="campo_extra" name="campo_extra" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="campo">
+        <div class="campo__marcar">
+          <input id="consentimento" name="consentimento" type="checkbox" value="sim" required aria-describedby="erro-consentimento" />
+          <label for="consentimento">Concordo com o uso destes dados para responder ao meu contato, conforme a <a href="/privacidade/">política de privacidade</a>.</label>
+        </div>
+        <p class="campo__erro" id="erro-consentimento"></p>
+      </div>
+
+      <div class="formulario__verificacao"></div>
+
+      <button class="botao botao--azul" type="submit" disabled={!ativo}>Enviar mensagem</button>
+      <p class="formulario__estado" role="status">
+        {!ativo && "O formulário está em configuração. Por enquanto, use o WhatsApp."}
+      </p>
+      <p class="formulario__alternativa" hidden>
+        <a href={linkWhatsapp(mensagemWhatsapp)} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { iniciarFormulario } from "../lib/formulario";
+  const formulario = document.querySelector<HTMLFormElement>("form.formulario");
+  if (formulario?.dataset.ativo === "sim") iniciarFormulario(formulario);
+</script>
