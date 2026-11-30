@@ -6,13 +6,14 @@ export function iniciarMenu(topo: HTMLElement) {
   function ajustar() {
     const aberto = menu.hasAttribute("popover") && menu.matches(":popover-open");
     menu.removeAttribute("popover");
+    topo.classList.remove("topo--recolhido");
     topo.classList.add("topo--largo");
     // A logo pode estar deslocada pela animação; meça sem o deslocamento.
     topo.classList.add("topo--medindo");
     const cabe = linha.scrollWidth <= linha.clientWidth;
     topo.classList.remove("topo--medindo");
     if (!cabe) {
-      topo.classList.remove("topo--largo");
+      topo.classList.replace("topo--largo", "topo--recolhido");
       menu.setAttribute("popover", "auto");
       if (aberto) menu.showPopover();
     }
@@ -126,7 +127,10 @@ export function iniciarMarca(topo: HTMLElement) {
   // Remede quando a posição da logo grande pode mudar.
   let pendente = 0;
   const remedir = () => (pendente ||= requestAnimationFrame(() => ((pendente = 0), preparar())));
-  new ResizeObserver(remedir).observe(grande.closest("section")!);
+  const observadorDeTamanho = new ResizeObserver(remedir);
+  observadorDeTamanho.observe(grande.closest("section")!);
+  // O bloco de texto muda de altura quando o botão de contato aparece ou some.
+  observadorDeTamanho.observe(grande.parentElement!);
   menosMovimento.addEventListener("change", remedir);
   Promise.all([document.fonts.ready, grande.decode().catch(() => {})]).then(remedir);
 }

@@ -35,9 +35,7 @@ function doPost(e) {
         "",
         "Nome: " + dados.nome,
         "E-mail: " + dados.email,
-        "WhatsApp: " + (dados.whatsapp || "não informado"),
         "Serviço: " + dados.servico,
-        "Consentimento: marcado no formulário",
         "",
         "Mensagem:",
         dados.mensagem,
@@ -56,20 +54,17 @@ function validar_(p) {
   const linha = (v) => String(v || "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim();
   const nome = linha(p.nome);
   const email = linha(p.email);
-  const whatsapp = linha(p.whatsapp);
   const mensagem = String(p.mensagem || "").trim();
   const servico = Object.prototype.hasOwnProperty.call(SERVICOS, p.servico) ? SERVICOS[p.servico] : "";
 
   const valido =
     nome && nome.length <= 100 &&
     email.length <= 150 && /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email) &&
-    whatsapp.length <= 30 &&
     // O navegador conta cada quebra de linha como 1 caractere, mas envia 2.
     mensagem && mensagem.replace(/\r\n/g, "\n").length <= 2000 &&
-    servico &&
-    p.consentimento === "sim";
+    servico;
 
-  return valido ? { nome, email, whatsapp, mensagem, servico } : null;
+  return valido ? { nome, email, mensagem, servico } : null;
 }
 
 function verificarTurnstile_(token) {

@@ -36,10 +36,8 @@ function ambiente({ segredo = "segredo", turnstile = true, falhaEmail = false } 
 const valido = {
   nome: "Pessoa Teste",
   email: "pessoa@exemplo.test",
-  whatsapp: "",
   servico: "supervisao",
   mensagem: "Olá",
-  consentimento: "sim",
   campo_extra: "",
   "cf-turnstile-response": "token",
 };
@@ -67,7 +65,6 @@ for (const [nome, mudanca] of Object.entries({
   "serviço desconhecido": { servico: "constructor" },
   "sem mensagem": { mensagem: "" },
   "mensagem longa": { mensagem: "a".repeat(2001) },
-  "sem consentimento": { consentimento: undefined },
 })) {
   test(`recusa: ${nome}`, () => {
     const a = ambiente();

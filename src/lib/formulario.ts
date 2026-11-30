@@ -21,9 +21,6 @@ const ERROS: Record<string, string> = {
 
 function mensagemDeErro(campo: Campo): string {
   const valor = campo.value.trim();
-  if (campo instanceof HTMLInputElement && campo.type === "checkbox") {
-    return campo.required && !campo.checked ? "Marque a concordância para enviar." : "";
-  }
   if (campo.required && !valor) {
     return campo.name === "servico" ? "Selecione um serviço." : "Preencha este campo.";
   }
@@ -70,7 +67,8 @@ export function iniciarFormulario(form: HTMLFormElement) {
         widget = window.turnstile!.render(alvo, {
           sitekey: form.dataset.turnstile,
           language: "pt-br",
-          size: "flexible",
+          // "flexible" ocupa no mínimo 300 px; em cartões mais estreitos, usa a compacta.
+          size: botao.offsetWidth < 300 ? "compact" : "flexible",
           callback: (t: string) => (token = t),
           "expired-callback": () => (token = ""),
           "error-callback": () => (token = ""),

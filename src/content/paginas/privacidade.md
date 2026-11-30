@@ -11,13 +11,13 @@ Vitória Christine Lisboa de Andrade, psicóloga, CRP 11/09635, em Fortaleza, CE
 
 ## Quais dados são coletados
 
-O formulário de contato recebe somente o que você preenche: nome, e-mail, WhatsApp (opcional), serviço de interesse e mensagem.
+O formulário de contato recebe somente o que você preenche: nome, e-mail, serviço de interesse e mensagem.
 
 **Não envie** pelo formulário dados de processos judiciais nem informações sobre a saúde de qualquer pessoa.
 
 ## Para que são usados
 
-Exclusivamente para responder ao seu contato e, se for o caso, combinar o atendimento. A base legal é o seu consentimento. Os dados não são vendidos nem usados para publicidade.
+Exclusivamente para responder ao seu contato e, se for o caso, combinar o atendimento. A base legal é o seu consentimento, manifestado ao enviar o formulário. Os dados não são vendidos nem usados para publicidade.
 
 ## Por onde os dados passam
 
