@@ -6,9 +6,10 @@ export const SITE = {
   crp: "CRP 11/09635",
   chamada: "Psicóloga · Supervisão, perícia e avaliação psicológica",
   descricao:
-    "Vitória Lisboa, psicóloga (CRP 11/09635): supervisão clínica e psicossocial, perícia judicial, avaliação de TEA e TDAH e psicoterapia on-line.",
+    "Vitória Lisboa, psicóloga (CRP 11/09635): supervisão clínica e psicossocial, avaliação psicológica, inclusive perícia judicial, e psicoterapia on-line.",
   cidade: "Fortaleza",
   uf: "CE",
+  linkedin: "https://www.linkedin.com/in/vitorialisboapsi/",
 } as const;
 
 // O número é usado somente no destino dos botões: nunca o escreva em textos,

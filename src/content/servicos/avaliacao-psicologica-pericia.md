@@ -2,14 +2,13 @@
 ordem: 2
 titulo: Avaliação psicológica e perícia
 tituloMenu: Avaliação e perícia
-resumo: Perícia, assistência técnica, pareceres e avaliação de TEA e TDAH.
+resumo: Avaliação psicológica, incluindo perícia, assistência técnica e pareceres.
 ficha:
   - { rotulo: Formato, valor: Presencial no Ceará ou remoto }
-  - { rotulo: Idade, valor: "Perícia 5+ · TEA e TDAH 7+" }
 mensagemWhatsapp: Olá, Vitória! Vim pelo site e gostaria de saber sobre avaliação psicológica e perícia.
 tituloSeo: "Avaliação psicológica e perícia em Fortaleza | Vitória Lisboa"
-descricaoSeo: "Perícia, assistência técnica e avaliação de TEA e TDAH com psicóloga perita do TJCE. Fortaleza, Ceará e atendimento remoto no Brasil."
-chamada: Perícia para processos de família, cíveis e trabalhistas, e avaliação psicológica de TEA e TDAH.
+descricaoSeo: "Avaliação psicológica, incluindo perícia e assistência técnica. Psicóloga perita do TJCE. Fortaleza, Ceará e atendimento remoto no Brasil."
+chamada: Avaliação psicológica em diversos contextos, incluindo perícia para processos de família, cíveis e trabalhistas.
 areaAtendimento: [Fortaleza, Ceará, Brasil]
 perguntas:
   - pergunta: Qual é a diferença entre perita judicial e assistente técnica?
@@ -19,18 +18,18 @@ perguntas:
   - pergunta: Há atuação em processos criminais?
     resposta: Não. A atuação não inclui a esfera criminal.
   - pergunta: A partir de que idade é feita a avaliação?
-    resposta: Na perícia, a partir de 5 anos. Na avaliação de TEA e TDAH, a partir de 7 anos. Em ambos os casos há atendimento a crianças, adolescentes e adultos.
+    resposta: Na perícia, a partir de 5 anos. Nas demais avaliações psicológicas, a partir de 7 anos. Em ambos os casos há atendimento a crianças, adolescentes e adultos.
   - pergunta: A avaliação pode ser remota?
     resposta: Para adolescentes a partir de 12 anos e adultos, sim, em todo o Brasil. Crianças menores de 12 anos são avaliadas somente presencialmente.
   - pergunta: Onde acontece o atendimento presencial?
-    resposta: A perícia presencial é feita em Fortaleza e no Ceará, e a avaliação de TEA e TDAH em Fortaleza, sempre em sala providenciada para o atendimento. Não há consultório fixo.
-  - pergunta: A avaliação confirma o diagnóstico de TEA ou TDAH?
-    resposta: O resultado não é definido de antemão. A avaliação pode ou não indicar TEA ou TDAH, de acordo com o conjunto das informações reunidas.
+    resposta: A perícia presencial é feita em Fortaleza e no Ceará, e as demais avaliações psicológicas somente em Fortaleza, sempre em sala providenciada para o atendimento.
   - pergunta: Quem faz psicoterapia com a profissional pode ser avaliado por ela em um processo?
     resposta: Não. A psicoterapeuta não atua como perita ou assistente técnica de quem atende, nem de outras pessoas envolvidas no mesmo litígio.
 ---
 
 ## Dois papéis na perícia
+
+A perícia é uma modalidade de avaliação psicológica.
 
 ### Perita judicial
 
@@ -38,9 +37,9 @@ perguntas:
 
 ### Assistente técnica
 
-É contratada por uma das partes para acompanhar a prova pericial. Em um mesmo processo, os dois papéis não se acumulam.
+É contratada por uma das partes para acompanhar a prova pericial.
 
-## Serviços para advogadas e advogados
+## Serviços para advocacia
 
 - **Assistência técnica**, com formulação de quesitos.
 - **Parecer ou análise crítica de laudo** psicológico.
@@ -55,9 +54,7 @@ perguntas:
 - Curatela
 - Casos trabalhistas selecionados
 
-## Avaliação de TEA e TDAH
-
-Avaliação para investigar o Transtorno do Espectro Autista (TEA) e o Transtorno do Déficit de Atenção/Hiperatividade (TDAH), a partir de **7 anos**.
+## Avaliação psicológica
 
 A avaliação psicológica é um processo técnico e científico que reúne entrevistas, instrumentos psicológicos e outras fontes de informação para compreender o funcionamento da pessoa avaliada. Ao final, é elaborado um documento psicológico escrito.
 
@@ -66,13 +63,13 @@ A avaliação psicológica é um processo técnico e científico que reúne entr
 | Avaliação | Idade | Presencial |
 |-----------|-------|------------|
 | Perícia | A partir de 5 anos | Fortaleza e Ceará |
-| TEA e TDAH | A partir de 7 anos | Fortaleza |
+| Demais avaliações psicológicas | A partir de 7 anos | Fortaleza |
 
 - **Remoto:** em todo o Brasil, para adolescentes a partir de 12 anos e adultos, com recursos autorizados para esse formato.
 - **Menores de 12 anos:** somente presencial.
 - O atendimento presencial acontece em sala providenciada para a ocasião.
 
-## Como funciona a perícia
+## Como funciona a assistência técnica
 
 1. **Contato:** você apresenta a demanda em linhas gerais.
 2. **Leitura do processo:** análise do material pertinente para entender o que precisa ser respondido.
@@ -98,4 +95,4 @@ As informações recebidas são tratadas com sigilo profissional, e o documento 
 
 ## Quem conduz
 
-Vitória Lisboa tem especialização em Avaliação Psicológica, é perita cadastrada no TJCE e fez estágio no Setor Psicossocial do Tribunal de Justiça da Paraíba (TJPB).
+Vitória Lisboa tem especialização em Avaliação Psicológica, é perita cadastrada no TJCE e foi perita do Tribunal de Justiça da Paraíba (TJPB).

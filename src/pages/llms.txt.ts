@@ -23,6 +23,7 @@ export const GET: APIRoute = async () => {
     `- Local: ${SITE.cidade}, ${SITE.uf}, Brasil`,
     "- Idioma de atendimento descrito no site: português do Brasil",
     `- Contato: [formulário e WhatsApp](${url("/#contato")})`,
+    `- LinkedIn: ${SITE.linkedin}`,
     "",
     "## Serviços",
     "",

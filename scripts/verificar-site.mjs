@@ -72,7 +72,7 @@ for (const arquivo of arquivos.filter((a) => /\.(html|txt|xml|js|css|svg)$/.test
   if (/9\s?9643[\s.-]?3360|996433360|9643-3360/.test(semBotoes)) falha(arquivo, "número de WhatsApp fora dos botões");
   if (/googletagmanager|google-analytics|gtag\(|fbevents|cloudflareinsights/i.test(texto))
     falha(arquivo, "script de métricas ou anúncios");
-  const vedado = texto.match(/premium|validação psicológica|análise prévia|especialista em|Agrandir|calendly|instagram/i);
+  const vedado = texto.match(/premium|validação psicológica|análise prévia|especialista em(?! Psicologia da Saúde)|Agrandir|calendly|instagram/i);
   if (vedado) falha(arquivo, `termo vedado: ${vedado[0]}`);
 }
 

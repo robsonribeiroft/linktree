@@ -1335,6 +1335,37 @@
     margin-block-start: 1.25rem;
   }
 
+  /* Logo abaixo do botão do WhatsApp: os dois formam um grupo. */
+  .contato__texto > .contato__linkedin {
+    margin-block-start: 0.75rem;
+  }
+
+  /* Ícone do LinkedIn (src/assets/imagens/linkedin-icon.svg): amarelo da marca,
+     que vira azul quando o botão se enche de branco. */
+  .botao__icone {
+    display: inline-flex;
+    flex: none;
+
+    svg {
+      inline-size: 1.4rem;
+      block-size: 1.4rem;
+    }
+
+    path {
+      transition: fill 0.2s;
+    }
+  }
+
+  .botao:hover .botao__icone path {
+    fill: var(--azul);
+  }
+
+  @media (forced-colors: active) {
+    .botao__icone path {
+      fill: currentColor;
+    }
+  }
+
   .formulario {
     --foco: var(--azul);
     display: grid;

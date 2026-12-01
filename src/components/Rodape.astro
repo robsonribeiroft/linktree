@@ -19,6 +19,7 @@ const ano = new Date().getFullYear();
         {servicos.map((s) => <li><a href={caminho(s)}>{s.data.titulo}</a></li>)}
         <li><a href="/#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
+        <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="somente-leitor"> (abre em nova aba)</span></a></li>
         <li><a href="/privacidade/">Política de privacidade</a></li>
       </ul>
     </nav>

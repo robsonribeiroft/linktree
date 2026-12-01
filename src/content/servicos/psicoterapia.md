@@ -2,13 +2,13 @@
 ordem: 3
 titulo: Psicoterapia
 tituloMenu: Psicoterapia
-resumo: Psicoterapia breve focal para pessoas adultas.
+resumo: Psicoterapia para pessoas adultas.
 ficha:
   - { rotulo: Formato, valor: On-line }
   - { rotulo: Onde, valor: Brasil e exterior }
 mensagemWhatsapp: Olá, Vitória! Vim pelo site e gostaria de saber sobre a psicoterapia on-line.
 tituloSeo: Psicoterapia on-line para adultos | Vitória Lisboa
-descricaoSeo: Psicoterapia breve focal on-line para adultos no Brasil e brasileiros no exterior, com a psicóloga Vitória Lisboa (CRP 11/09635).
+descricaoSeo: Psicoterapia on-line para adultos no Brasil e brasileiros no exterior, com a psicóloga Vitória Lisboa (CRP 11/09635).
 chamada: Psicoterapia on-line para pessoas adultas, no Brasil e no exterior.
 areaAtendimento: [Brasil, Exterior]
 perguntas:
@@ -19,7 +19,7 @@ perguntas:
   - pergunta: Moro fora do Brasil. Posso ser atendida ou atendido?
     resposta: Sim. Os horários seguem o horário de Brasília, então considere a diferença de fuso.
   - pergunta: Quais são os horários?
-    resposta: Os atendimentos começam a partir das 7h, e o último horário tem início às 22h, no horário de Brasília, com duração de até 1 hora.
+    resposta: Os atendimentos começam a partir das 9h, e o último horário tem início às 22h, no horário de Brasília, com duração de até 45min.
   - pergunta: Posso fazer psicoterapia e contar com a profissional como perita no meu processo?
     resposta: Não. Quem atende em psicoterapia não atua como perita ou assistente técnica da pessoa atendida, nem de outras pessoas envolvidas no mesmo litígio.
   - pergunta: O que fazer em uma situação de crise?
@@ -28,15 +28,13 @@ perguntas:
 
 ## Como é o trabalho
 
-A proposta é a **psicoterapia breve focal**, fundamentada na **Psicologia Histórico-Cultural**.
+Psicoterapia é um processo baseado na escuta e diálogo que tem como objetivo promover um ambiente seguro para que cada pessoa possa lidar melhor consigo, com suas emoções, sentimentos, processos psicológicos e com o contexto de vida no qual está inserida.
 
-### Breve e focal
-
-O trabalho parte de uma questão central, definida em conjunto, que orienta o percurso.
+A proposta é a psicoterapia para pessoas adultas, fundamentada na **Psicologia Histórico-Cultural**.
 
 ### Cada pessoa em seu contexto
 
-A história, as relações e as condições de vida fazem parte da escuta, assim como classe, raça, etnia, gênero e território. O objetivo é o cuidado integral e o fortalecimento da autonomia da pessoa atendida.
+A história, as relações e as condições de vida fazem parte da escuta, assim como classe, raça, etnia, gênero e território. O objetivo é o cuidado integral e o fortalecimento da autonomia da pessoa atendida. A interculturalidade atravessa todo o percurso terapêutico.
 
 ## Para quem é
 
@@ -44,7 +42,7 @@ Pessoas adultas que moram no Brasil ou no exterior.
 
 ## Horários
 
-Atendimentos a partir das **7h**, com o último horário iniciando às **22h** (horário de Brasília) e duração de até 1 hora.
+Atendimentos a partir das **9h**, com o último horário iniciando às **22h** (horário de Brasília) e duração de até **45min**.
 
 ## Sigilo e atendimento remoto
 

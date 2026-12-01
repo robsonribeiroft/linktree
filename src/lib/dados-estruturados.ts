@@ -16,6 +16,7 @@ export function pessoa(servicos: Servico[]) {
     jobTitle: SITE.titulacao,
     description: SITE.descricao,
     url: `${SITE.url}/`,
+    sameAs: [SITE.linkedin],
     identifier: { "@type": "PropertyValue", propertyID: "CRP", value: "11/09635" },
     address: {
       "@type": "PostalAddress",
@@ -36,8 +37,6 @@ export function pessoa(servicos: Servico[]) {
       "Perícia psicológica",
       "Assistência técnica em Psicologia",
       "Avaliação psicológica",
-      "Transtorno do Espectro Autista",
-      "TDAH",
       "Supervisão clínica e psicossocial",
       "Saúde indígena",
       "Psicologia Histórico-Cultural",
