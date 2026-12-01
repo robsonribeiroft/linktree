@@ -35,10 +35,4 @@ const comViewBox = data.includes("viewBox")
 
 await writeFile(`${SAIDA}/logo-branca.svg`, comViewBox.replace(/#17213a/gi, "#fff"));
 
-await sharp(`${SAIDA}/grafismo-sobre-azul.webp`)
-  .resize(180, 180, { fit: "contain", background: "#0e124d" })
-  .flatten({ background: "#0e124d" })
-  .png()
-  .toFile("public/apple-touch-icon.png");
-
 console.log("Imagens geradas em", SAIDA);

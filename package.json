@@ -13,6 +13,7 @@
     "test": "node --test tests/*.test.mjs",
     "verify": "node scripts/verificar-site.mjs",
     "imagens": "node scripts/preparar-imagens.mjs",
+    "icones": "node scripts/gerar-icones.mjs",
     "og": "node scripts/gerar-og.mjs"
   },
   "dependencies": {

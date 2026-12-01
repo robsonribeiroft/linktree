@@ -22,7 +22,7 @@ npm run dev      # http://localhost:4321
 | Cabeçalho e logo que acompanha a rolagem | `src/lib/cabecalho.ts` |
 | Formulário (envio) | `apps-script/` (ver o README da pasta) |
 
-A chamada da abertura também aparece em `src/pages/index.astro` e em `scripts/gerar-og.mjs`.
+A chamada da abertura também aparece em `src/pages/index.astro`.
 
 ## Antes de publicar
 
@@ -33,8 +33,9 @@ npm run build
 npm run verify   # âncoras, links, contato, dados expostos e termos vedados
 ```
 
-Se mudar títulos, identidade visual ou fontes, rode `npm run og` (usa o Chrome instalado)
-e depois `npm run build` novamente.
+Se mudar a identidade visual, rode `npm run icones` (favicon e ícones) e `npm run og`
+(imagens de compartilhamento, com o Chrome instalado) e depois `npm run build` novamente.
+Os dois usam os grafismos de `docs/` e as imagens geradas ficam em `public/`.
 
 A publicação acontece ao integrar na `main`. Ela depende das variáveis descritas em
 `apps-script/README.md`.
