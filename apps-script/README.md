@@ -21,6 +21,10 @@ Entre com a conta que vai **receber** as mensagens.
 7. Clique em **Implantar → Nova implantação → App da Web**: executar como **você**, acesso **qualquer pessoa**.
 8. Copie o endereço que termina em `/exec`.
 
+As mensagens chegam em `usuario+site@gmail.com`, na mesma caixa de entrada. Para separá-las,
+crie no Gmail um filtro com **Para: `usuario+site@gmail.com`** e aplique uma etiqueta, por exemplo "Site".
+Para mudar a etiqueta, edite `ETIQUETA_DESTINO` em `Code.gs`.
+
 ## 3. Ligar o site ao script
 
 No GitHub: **Settings → Secrets and variables → Actions → Variables**, crie:

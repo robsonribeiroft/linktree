@@ -5,6 +5,9 @@
  * Publicação: ver apps-script/README.md
  */
 const LIMITE_POR_HORA = 20;
+// Etiqueta "+site": o Gmail entrega em usuario+site@gmail.com na mesma caixa de entrada,
+// o que permite filtrar as mensagens que vieram pelo site.
+const ETIQUETA_DESTINO = "site";
 
 const SERVICOS = {
   "supervisao": "Supervisão clínica e psicossocial",
@@ -26,7 +29,7 @@ function doPost(e) {
     if (!reservarEnvio_()) return responder_({ ok: false, erro: "limite" });
 
     MailApp.sendEmail({
-      to: Session.getEffectiveUser().getEmail(),
+      to: destino_(),
       replyTo: dados.email,
       name: "Site Vitória Lisboa",
       subject: "[Site] " + dados.servico + " — " + dados.nome,
@@ -98,6 +101,14 @@ function reservarEnvio_() {
   }
 }
 
+/** Endereço da conta que publicou o script, com a etiqueta "+site" antes do @. */
+function destino_() {
+  const conta = Session.getEffectiveUser().getEmail();
+  const arroba = conta.lastIndexOf("@");
+  if (arroba < 1 || conta.indexOf("+") !== -1) return conta;
+  return conta.slice(0, arroba) + "+" + ETIQUETA_DESTINO + conta.slice(arroba);
+}
+
 function responder_(corpo) {
   return ContentService.createTextOutput(JSON.stringify(corpo)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -105,7 +116,7 @@ function responder_(corpo) {
 /** Execute uma vez no editor para autorizar o script e testar o recebimento. */
 function testarEnvio() {
   MailApp.sendEmail({
-    to: Session.getEffectiveUser().getEmail(),
+    to: destino_(),
     subject: "[Site] Teste do formulário",
     body: "Se esta mensagem chegou, o envio está autorizado. Confira também se o celular notificou.",
   });

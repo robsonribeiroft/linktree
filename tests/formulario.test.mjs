@@ -42,11 +42,11 @@ const valido = {
   "cf-turnstile-response": "token",
 };
 
-test("envia para a conta dona do script, com resposta para quem escreveu", () => {
+test("envia para a conta dona do script com a etiqueta +site, com resposta para quem escreveu", () => {
   const a = ambiente();
   assert.deepEqual(a.enviar(valido), { ok: true });
   assert.equal(a.enviados.length, 1);
-  assert.equal(a.enviados[0].to, "dona@exemplo.test");
+  assert.equal(a.enviados[0].to, "dona+site@exemplo.test");
   assert.equal(a.enviados[0].replyTo, "pessoa@exemplo.test");
   assert.match(a.enviados[0].subject, /Supervisão clínica/);
 });
@@ -54,7 +54,7 @@ test("envia para a conta dona do script, com resposta para quem escreveu", () =>
 test("ignora destinatário enviado pelo visitante", () => {
   const a = ambiente();
   a.enviar({ ...valido, to: "outro@exemplo.test", bcc: "outro@exemplo.test" });
-  assert.equal(a.enviados[0].to, "dona@exemplo.test");
+  assert.equal(a.enviados[0].to, "dona+site@exemplo.test");
   assert.equal(a.enviados[0].bcc, undefined);
 });
 
