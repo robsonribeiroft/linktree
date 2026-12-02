@@ -1,0 +1,28 @@
+---
+import logo from "../assets/imagens/logo-branca.svg?url";
+import { SITE } from "../config/site";
+import { caminho, listarServicos } from "../lib/servicos";
+
+const servicos = await listarServicos();
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape fundo-azul">
+  <div class="contenedor rodape__grade">
+    <div>
+      <img src={logo} alt="" width="240" height="44" loading="lazy" />
+      <p class="rodape__nome"><strong>{SITE.nomeCompleto}</strong></p>
+      <p>{SITE.titulacao} · {SITE.crp}<br />{SITE.cidade}, {SITE.uf}</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <ul class="rodape__links">
+        {servicos.map((s) => <li><a href={caminho(s)}>{s.data.titulo}</a></li>)}
+        <li><a href="/#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="somente-leitor"> (abre em nova aba)</span></a></li>
+        <li><a href="/privacidade/">Política de privacidade</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="contenedor rodape__direitos">© {ano} {SITE.nome}</p>
+</footer>

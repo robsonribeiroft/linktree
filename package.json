@@ -1,0 +1,29 @@
+{
+  "name": "vitorialisboa-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node scripts/verificar-site.mjs",
+    "imagens": "node scripts/preparar-imagens.mjs",
+    "icones": "node scripts/gerar-icones.mjs",
+    "og": "node scripts/gerar-og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
+    "typescript": "^6.0.3"
+  }
+}

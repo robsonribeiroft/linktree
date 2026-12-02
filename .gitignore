@@ -1,0 +1,14 @@
+# Materiais da profissional e PRD (nunca versionar)
+docs/
+
+# Dependências e build
+node_modules/
+dist/
+.astro/
+
+# Ambiente local
+.env
+.env.*
+!.env.example
+.DS_Store
+.claude/

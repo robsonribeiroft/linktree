@@ -1,0 +1,1541 @@
+/* Identidade visual: manual de Vitória Lisboa. As fontes vêm de src/config/fontes.mjs.
+   Contraste: o amarelo NUNCA é usado em texto sobre fundo claro (1,79:1). */
+@layer reset, base, componentes, secoes;
+
+@layer reset {
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  body {
+    margin: 0;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  :where(h1, h2, h3, p, ul, ol, dl, dd) {
+    margin-block: 0;
+  }
+  :where(input, select, textarea, button) {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer base {
+  :root {
+    --azul: #0e124d;
+    --azul-claro: #1c206a;
+    --amarelo: #ffb243;
+    --branco: #fff;
+    --cinza-1: #f2f2f2;
+    --cinza-2: #ddd;
+    --borda-campo: #62668f;
+    --erro: #a4001e;
+    --raio: 1.25rem;
+    --altura-topo: 4.5rem;
+    --foco: var(--azul);
+    color-scheme: light;
+  }
+
+  html {
+    scroll-padding-block-start: calc(var(--altura-topo) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--branco);
+    color: var(--azul);
+    font-family: var(--fonte-texto);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.6rem, 1.25rem + 1.6vw, 2.5rem);
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer componentes {
+  .contenedor {
+    inline-size: min(100% - 2.5rem, 72rem);
+    margin-inline: auto;
+  }
+
+  .somente-leitor {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    white-space: nowrap;
+  }
+
+  .pular {
+    position: fixed;
+    z-index: 30;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--amarelo);
+    border-radius: 0.5rem;
+    font-weight: 700;
+
+    &:not(:focus) {
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      padding: 0;
+    }
+  }
+
+  .fundo-azul {
+    --foco: var(--amarelo);
+    background: var(--azul);
+    color: var(--branco);
+  }
+
+  .fundo-cinza {
+    background: var(--cinza-1);
+  }
+
+  .fundo-amarelo {
+    background: var(--amarelo);
+    color: var(--azul);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    box-sizing: border-box;
+    min-block-size: 3rem;
+    padding: 0.65rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    svg {
+      flex: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+  }
+
+  .botao--amarelo {
+    background: var(--amarelo);
+    color: var(--azul);
+
+    &:hover {
+      background: #ffc670;
+    }
+  }
+
+  .botao--azul {
+    background: var(--azul);
+    color: var(--branco);
+
+    &:hover:not(:disabled) {
+      background: var(--azul-claro);
+    }
+  }
+
+  .botao--contorno {
+    border-color: currentColor;
+
+    &:hover {
+      background: var(--branco);
+      color: var(--azul);
+    }
+  }
+
+  /* Também é o "Contato" do cabeçalho quando os links aparecem na linha. */
+  .botao--delineado,
+  .topo--largo .topo__contato {
+    min-block-size: 2.75rem;
+    padding-inline: 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    border-color: var(--amarelo);
+    color: var(--amarelo);
+    background: transparent;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s,
+      scale 0.2s;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--amarelo);
+        color: var(--azul);
+        box-shadow:
+          0 4px 6px -1px rgb(0 0 0 / 0.2),
+          0 2px 4px -2px rgb(0 0 0 / 0.2);
+      }
+    }
+
+    &:active {
+      background: var(--amarelo);
+      color: var(--azul);
+      scale: 0.98;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--branco);
+      outline-offset: 2px;
+    }
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Informações do serviço: sem borda nem fundo, para não parecerem botões. */
+  .ficha {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+
+    dt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  /* No cartão, separada do resumo por um fio. */
+  .cartao .ficha {
+    align-self: stretch;
+    padding-block-start: 0.9rem;
+    border-block-start: 2px solid var(--cinza-2);
+  }
+
+  /* Na abertura azul, lado a lado, com rótulos amarelos. */
+  .ficha--abertura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    font-size: 1rem;
+
+    dt {
+      color: var(--amarelo);
+    }
+  }
+
+  .texto {
+    max-inline-size: 68ch;
+
+    > * + * {
+      margin-block-start: 1rem;
+    }
+
+    > h2 {
+      margin-block-start: 3rem;
+    }
+
+    > h2:first-child {
+      margin-block-start: 0;
+    }
+
+    > h3 {
+      margin-block-start: 1.75rem;
+    }
+
+    ul,
+    ol {
+      padding-inline-start: 1.25rem;
+    }
+
+    li + li {
+      margin-block-start: 0.5rem;
+    }
+
+    li::marker {
+      font-weight: 700;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      padding: 0.6rem 0.5rem;
+      text-align: start;
+      vertical-align: top;
+      border-block-end: 2px solid var(--cinza-2);
+    }
+
+    th {
+      border-block-end-color: var(--azul);
+    }
+  }
+
+  .expansivel {
+    border-block-end: 2px solid var(--cinza-2);
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-block-size: 3rem;
+      padding-block: 0.75rem;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::before {
+        content: "";
+        flex: none;
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-inline-end: 3px solid;
+        border-block-end: 3px solid;
+        rotate: -45deg;
+      }
+    }
+
+    &[open] > summary::before {
+      rotate: 45deg;
+    }
+
+    > :not(summary) {
+      padding-block-end: 1.25rem;
+    }
+
+    &::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    &:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: rotate 0.2s;
+      }
+
+      &::details-content {
+        transition:
+          block-size 0.3s,
+          content-visibility 0.3s;
+      }
+    }
+  }
+
+  /* Seletor separado para o atalho `transition` não anular o comportamento discreto. */
+  details.expansivel::details-content {
+    transition-behavior: allow-discrete;
+  }
+}
+
+@layer secoes {
+  /* Cabeçalho: sólido por padrão; transparente sobre a primeira seção azul. */
+  .topo {
+    --foco: var(--amarelo);
+    position: fixed;
+    z-index: 20;
+    inset-block-start: 0;
+    inset-inline: 0;
+    color: var(--branco);
+
+    /* Fundo sólido */
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    &::before {
+      background: var(--azul);
+      box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+    }
+
+    /* Esmaece o conteúdo que passa por baixo durante a primeira seção.
+       No topo da página é invisível, pois o fundo da seção é o mesmo azul. */
+    &::after {
+      inset-block-end: -1.5rem;
+      background: linear-gradient(var(--azul) 55%, rgb(14 18 77 / 0));
+      opacity: 0;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .topo--sobre {
+      &::before {
+        opacity: 0;
+      }
+
+      &.topo--rolando::after {
+        opacity: 1;
+      }
+    }
+
+    /* Na página inicial, a logo do topo espera a medição para não aparecer duplicada. */
+    .topo--marca:not(.topo--voando, .topo--aparecendo) .topo__marca {
+      visibility: hidden;
+    }
+
+    .topo--aparecendo .topo__marca {
+      transition:
+        opacity 0.3s,
+        visibility 0.3s;
+    }
+
+    .topo--aparecendo:not(.topo--marca-visivel) .topo__marca {
+      visibility: hidden;
+      opacity: 0;
+    }
+  }
+
+  .topo__linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-block-size: var(--altura-topo);
+
+    > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .topo__marca {
+    display: block;
+
+    img {
+      inline-size: clamp(9.5rem, 40vw, 12.25rem);
+      transform-origin: 0 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible img {
+      outline: 3px solid var(--amarelo);
+      outline-offset: 3px;
+    }
+  }
+
+  /* A logo grande vira a logo do topo: a vertical acompanha a rolagem;
+     a horizontal e o tamanho mudam com suavidade. */
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .topo--voando .topo__marca {
+      animation: marca-sobe linear both;
+    }
+
+    .topo--voando .topo__marca img {
+      animation: marca-encolhe ease-in-out both;
+    }
+
+    /* Seletores separados: o minificador não pode unir estas propriedades ao atalho. */
+    header.topo--voando a.topo__marca,
+    header.topo--voando a.topo__marca > img {
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--marca-y);
+    }
+  }
+
+  .topo--medindo .topo__marca,
+  .topo--medindo .topo__marca img {
+    animation: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+
+  @keyframes marca-sobe {
+    from {
+      translate: 0 var(--marca-y);
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes marca-encolhe {
+    from {
+      translate: var(--marca-x) 0;
+      scale: var(--marca-escala);
+    }
+    to {
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+
+  .topo__botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 3rem;
+    padding-inline: 1rem;
+    background: transparent;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    anchor-name: --botao-menu;
+  }
+
+  .topo__icone {
+    inline-size: 1.1rem;
+    block-size: 0.75rem;
+    border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+
+  .topo__menu {
+    padding: 0;
+    list-style: none;
+
+    a:not(.botao) {
+      display: block;
+      padding: 0.6rem 0.25rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-block-end: 3px solid transparent;
+
+      &:hover,
+      &[aria-current="page"] {
+        border-color: var(--amarelo);
+      }
+    }
+  }
+
+  .topo__menu[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.75rem;
+    inset-block-start: anchor(--botao-menu bottom);
+    inset-inline-end: 1.25rem;
+    inline-size: min(80dvw, 18rem);
+    max-block-size: calc(100dvh - 6rem);
+    margin: 0;
+    margin-block-start: 0.5rem;
+    padding: 0.75rem 1.25rem 1.25rem;
+    overflow: auto;
+    color: var(--azul);
+    background: var(--branco);
+    border: 2px solid var(--azul);
+    border-radius: var(--raio);
+
+    li:last-child {
+      margin-block-start: 0.75rem;
+    }
+
+    .botao {
+      inline-size: 100%;
+    }
+  }
+
+  .topo--largo {
+    .topo__botao {
+      display: none;
+    }
+
+    .topo__menu {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+  }
+
+  .topo--simples {
+    .topo__botao {
+      display: none;
+    }
+
+    .topo__linha {
+      flex-wrap: wrap;
+    }
+
+    .topo__menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      white-space: normal;
+    }
+  }
+
+  /* Abertura */
+  .abertura {
+    position: relative;
+    overflow: clip;
+    padding-block: calc(var(--altura-topo) + clamp(2rem, 6vw, 5rem)) clamp(3rem, 8vw, 6rem);
+
+    > .contenedor {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      color: var(--amarelo);
+    }
+  }
+
+  /* Em telas estreitas, reserva espaço para o grafismo abaixo dos botões. */
+  @media (max-width: 59.99rem) {
+    .abertura--servico {
+      padding-block-end: 5rem;
+    }
+  }
+
+  .abertura__grade {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: 60rem) {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+  }
+
+  .abertura__texto {
+    max-inline-size: 40rem;
+
+    > * + * {
+      margin-block-start: 1.25rem;
+    }
+  }
+
+  .sobretitulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Primeira seção da home: ocupa a tela inteira. */
+  .abertura--inicio {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+    padding-block: calc(var(--altura-topo) + 1rem) 0.75rem;
+
+    > .abertura__grade {
+      flex: 1;
+      align-content: center;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, min(1rem + 3.4vw, 6.5svh), 3.5rem);
+    }
+
+    .abertura__texto > * + * {
+      margin-block-start: clamp(0.75rem, 2.2svh, 1.5rem);
+    }
+
+    .abertura__apoio {
+      font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
+    }
+
+    /* A foto cede espaço para que o conteúdo caiba na tela. */
+    .abertura__foto {
+      inline-size: clamp(8rem, calc((100svh - 40rem) * 0.8), 20rem);
+
+      @media (min-width: 60rem) {
+        inline-size: clamp(14rem, calc((100svh - 13rem) * 0.8), 24rem);
+      }
+    }
+  }
+
+  /* Um contato por vez: no cabeçalho quando os links cabem na linha, aqui quando
+     o menu está recolhido. A consulta de mídia só evita um salto antes do script;
+     53.25rem é a largura a partir da qual os links cabem com a fonte atual. */
+  @media (scripting: enabled) and (min-width: 53.25rem) {
+    .abertura__contato {
+      display: none;
+    }
+  }
+
+  :root:has(.topo--recolhido) .abertura__contato {
+    display: block;
+  }
+
+  :root:has(.topo--largo) .abertura__contato {
+    display: none;
+  }
+
+  .abertura__marca {
+    inline-size: clamp(14rem, 12rem + 14vw, 26rem);
+  }
+
+  .abertura__marca--cedida {
+    opacity: 0;
+  }
+
+  .descer {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+    margin-block-start: 0.5rem;
+    color: var(--amarelo);
+    background: var(--azul);
+    border: 2px solid var(--amarelo);
+    border-radius: 50%;
+  }
+
+  /* Telas baixas (celulares pequenos ou deitados): a primeira dobra continua inteira. */
+  @media (max-width: 59.99rem) and (max-height: 44rem) {
+    .abertura.abertura--inicio {
+      .abertura__marca {
+        inline-size: 12.5rem;
+      }
+
+      .abertura__apoio {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      .abertura__foto {
+        inline-size: 6.5rem;
+      }
+
+      .grafismo--abertura {
+        inline-size: 15rem;
+        inset-inline-end: -8rem;
+        inset-block-end: -7rem;
+      }
+    }
+  }
+
+  @media (max-width: 59.99rem) and (max-height: 38rem) {
+    .abertura.abertura--inicio {
+      .abertura__foto {
+        display: none;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .abertura__texto > * + * {
+        margin-block-start: 0.6rem;
+      }
+    }
+  }
+
+  @media (max-height: 30rem) {
+    .abertura.abertura--inicio .abertura__apoio {
+      display: none;
+    }
+  }
+
+  /* Pulsa por menos de 5 s (WCAG 2.2.2) e volta a pulsar sob o cursor ou o foco. */
+  @media (prefers-reduced-motion: no-preference) {
+    .descer svg {
+      animation: pulsar 1.5s ease-in-out 3;
+    }
+
+    .descer:is(:hover, :focus-visible) svg {
+      animation: pulsar-de-novo 1.5s ease-in-out infinite;
+    }
+  }
+
+  @keyframes pulsar {
+    50% {
+      translate: 0 0.4rem;
+      scale: 1.2;
+    }
+  }
+
+  @keyframes pulsar-de-novo {
+    50% {
+      translate: 0 0.4rem;
+      scale: 1.2;
+    }
+  }
+
+  .abertura__titulacao {
+    display: block;
+    margin-block-end: 0.15em;
+    color: var(--branco);
+    font-size: 0.65em;
+  }
+
+  .abertura__apoio {
+    font-size: 1.15rem;
+  }
+
+  .abertura__foto {
+    --deslocamento: 0.75rem;
+    justify-self: center;
+    box-sizing: border-box;
+    inline-size: min(100%, 22rem);
+    /* Reserva o espaço da sombra, que não conta no layout. */
+    padding: 0 var(--deslocamento) var(--deslocamento) 0;
+
+    /* Sombra chapada: mesma forma e tamanho da foto, a 45° para a direita e para baixo. */
+    img {
+      inline-size: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 11.5rem 11.5rem 0.8rem 0.8rem;
+      box-shadow: var(--deslocamento) var(--deslocamento) 0 var(--amarelo);
+    }
+
+    @media (min-width: 60rem) {
+      --deslocamento: 1.25rem;
+      justify-self: end;
+      inline-size: min(100%, 24rem);
+    }
+  }
+
+  .grafismo {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    max-width: none;
+  }
+
+  .grafismo--abertura {
+    inline-size: 22rem;
+    inset-inline-end: -11rem;
+    inset-block-end: -7rem;
+
+    @media (min-width: 60rem) {
+      inline-size: 36rem;
+      inset-inline-end: -9rem;
+      inset-block-end: -11rem;
+    }
+  }
+
+  /* Ancorado embaixo para não passar atrás dos links do cabeçalho. */
+  /* Sem transparência: esmaecido sobre o azul, ele ficaria no mesmo tom do fundo. */
+  .grafismo--servico {
+    inline-size: 12rem;
+    inset-inline-end: -6rem;
+    inset-block-end: -8rem;
+
+    @media (min-width: 60rem) {
+      inline-size: 28rem;
+      inset-inline-end: -7rem;
+      inset-block-end: -12rem;
+    }
+  }
+
+  /* Fica apenas na margem superior da seção: o azul não encosta nos cartões azuis. */
+  .grafismo--sobre {
+    inline-size: 12rem;
+    inset-inline-end: -3rem;
+    inset-block-start: -9.5rem;
+
+    @media (min-width: 60rem) {
+      inline-size: 18rem;
+      inset-inline-end: -4rem;
+      inset-block-start: -14rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .grafismo {
+        animation: girar linear both;
+      }
+      /* Seletor separado: o minificador não pode unir a linha do tempo ao atalho
+         `animation`, que os navegadores rejeitariam. */
+      img.grafismo {
+        animation-timeline: view();
+      }
+    }
+  }
+
+  @keyframes girar {
+    from {
+      rotate: -14deg;
+    }
+    to {
+      rotate: 22deg;
+    }
+  }
+
+  /* Seções */
+  .secao {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .cartoes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: 2rem;
+    counter-reset: servico;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 70rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* O primeiro destino após a abertura encosta no cabeçalho, que então fica sólido. */
+  #servicos {
+    scroll-margin-block-start: -1rem;
+  }
+
+  .cartao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.75rem;
+    background: var(--branco);
+    border-block-start: 6px solid var(--amarelo);
+    border-radius: var(--raio);
+    counter-increment: servico;
+    transition: background-color 0.2s;
+
+    &::before {
+      content: counter(servico, decimal-leading-zero) / "";
+      font-family: var(--fonte-titulo);
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    &:has(a:hover) {
+      background: #fff6e8;
+    }
+
+    &:has(a:focus-visible) {
+      outline: 3px solid var(--azul);
+      outline-offset: 3px;
+    }
+  }
+
+  .cartao__link {
+    display: inline-flex;
+    gap: 0.4rem;
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    /* O sublinhado cresce da esquerda para a direita. */
+    .cartao__rotulo {
+      background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+      padding-block-end: 2px;
+    }
+
+    &:hover .cartao__rotulo,
+    &:focus-visible .cartao__rotulo {
+      background-size: 100% 2px;
+    }
+
+    &:hover .cartao__seta,
+    &:focus-visible .cartao__seta {
+      translate: 0.25rem 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cartao__rotulo {
+        transition: background-size 0.3s ease;
+      }
+
+      .cartao__seta {
+        transition: translate 0.3s ease;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    /* Cartão inteiro clicável, com um único link para leitores de tela. */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--raio);
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .sobre {
+    position: relative;
+    overflow: clip;
+    padding-block-start: clamp(5.5rem, 10vw, 8rem);
+
+    > .contenedor {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  .sobre__grade {
+    display: grid;
+    gap: 3rem;
+
+    @media (min-width: 60rem) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* Número em destaque, com a legenda embaixo (no HTML o termo vem antes). */
+  .numeros {
+    display: grid;
+    gap: 1rem;
+
+    > div {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.25rem;
+      padding: 1.5rem;
+      background: var(--azul);
+      color: var(--branco);
+      border-radius: var(--raio);
+    }
+
+    dd {
+      margin: 0;
+      color: var(--amarelo);
+      font-family: var(--fonte-titulo);
+      font-size: clamp(3.75rem, 3rem + 2vw, 4.5rem);
+      line-height: 1.15;
+    }
+
+    dt {
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+  }
+
+  /* No celular os cartões viram carrossel: rolagem nativa com encaixe. As setas e
+     os marcadores são ligados por src/lib/carrossel.ts. */
+  @media (max-width: 39.99rem) {
+    .cartoes {
+      /* Mesma margem lateral do .contenedor, para o trilho ir até a borda da tela. */
+      --margem: 1.25rem;
+      position: relative;
+      display: flex;
+      gap: 0.875rem;
+      margin-block-start: 1.5rem;
+      margin-inline: calc(-1 * var(--margem));
+      padding: 0.375rem var(--margem);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      touch-action: manipulation;
+    }
+
+    /* Uma fresta do cartão vizinho mostra que há mais para o lado. */
+    .cartao {
+      box-sizing: border-box;
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cartoes {
+        scroll-behavior: smooth;
+      }
+    }
+  }
+
+  .carrossel__topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 2.75rem;
+  }
+
+  .carrossel__setas:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+
+    button {
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 0;
+      color: var(--azul);
+      background: transparent;
+      border: 2px solid var(--azul);
+      border-radius: 50%;
+      cursor: pointer;
+      touch-action: manipulation;
+
+      &:active:not(:disabled) {
+        color: var(--branco);
+        background: var(--azul);
+      }
+
+      &:disabled {
+        cursor: default;
+        opacity: 0.3;
+      }
+    }
+  }
+
+  .carrossel__marcadores:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 0.75rem;
+
+    button {
+      display: grid;
+      place-items: center;
+      min-inline-size: 2rem;
+      block-size: 2rem;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+
+      /* Desenhado com borda para continuar visível no modo de alto contraste. */
+      &::before {
+        content: "";
+        box-sizing: border-box;
+        inline-size: 0.625rem;
+        block-size: 0.625rem;
+        border: 0.3125rem solid var(--borda-campo);
+        border-radius: 999px;
+      }
+
+      /* O atual muda de cor e de largura: não depende só da cor. */
+      &[aria-current="true"]::before {
+        inline-size: 1.75rem;
+        border-color: var(--azul);
+      }
+    }
+  }
+
+  .faixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  /* Páginas de serviço */
+  .trilha {
+    font-size: 0.875rem;
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    li + li::before {
+      content: "/" / "";
+      margin-inline-end: 0.75rem;
+    }
+
+    a {
+      display: inline-block;
+      padding-block: 0.25rem;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--amarelo);
+      }
+    }
+  }
+
+  .pagina {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+
+    @media (min-width: 60rem) {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .indice {
+    align-self: start;
+    font-size: 0.95rem;
+
+    p {
+      font-weight: 700;
+      margin-block-end: 0.5rem;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: block;
+      padding: 0.4rem 0.8rem;
+      background: var(--cinza-1);
+      border-radius: 0.6rem;
+      text-decoration: none;
+
+      &:hover {
+        background: var(--amarelo);
+      }
+    }
+
+    @media (min-width: 60rem) {
+      position: sticky;
+      inset-block-start: calc(var(--altura-topo) + 1.5rem);
+      max-block-size: calc(100dvh - var(--altura-topo) - 3rem);
+      overflow: auto;
+
+      ul {
+        flex-direction: column;
+        padding: 0.25rem;
+      }
+    }
+  }
+
+  .pagina__conteudo {
+    min-inline-size: 0;
+  }
+
+  .perguntas {
+    max-inline-size: 68ch;
+    margin-block-start: 3rem;
+
+    h2 {
+      margin-block-end: 1rem;
+    }
+  }
+
+  .legal {
+    padding-block: calc(var(--altura-topo) + 2.5rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  /* Contato */
+  .contato h2 {
+    color: var(--amarelo);
+  }
+
+  .contato__grade {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+
+    @media (min-width: 60rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    }
+  }
+
+  .contato__texto > * + * {
+    margin-block-start: 1.25rem;
+  }
+
+  /* Logo abaixo do botão do WhatsApp: os dois formam um grupo. */
+  .contato__texto > .contato__linkedin {
+    margin-block-start: 0.75rem;
+  }
+
+  /* Ícone do LinkedIn (src/assets/imagens/linkedin-icon.svg): a cor vem do próprio
+     arquivo (branco) e vira azul quando o botão se enche de branco. */
+  .botao__icone {
+    display: inline-flex;
+    flex: none;
+
+    svg {
+      inline-size: 1.4rem;
+      block-size: 1.4rem;
+    }
+
+    path {
+      transition: fill 0.2s;
+    }
+  }
+
+  .botao:hover .botao__icone path {
+    fill: var(--azul);
+  }
+
+  @media (forced-colors: active) {
+    .botao__icone path {
+      fill: currentColor;
+    }
+  }
+
+  .formulario {
+    --foco: var(--azul);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: var(--branco);
+    color: var(--azul);
+    border-radius: var(--raio);
+  }
+
+  .formulario__aviso {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    background: var(--cinza-1);
+    border-inline-start: 5px solid var(--amarelo);
+    border-radius: 0.4rem;
+  }
+
+  .campo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+
+    :where(input, select, textarea) {
+      box-sizing: border-box;
+      inline-size: 100%;
+      min-block-size: 3rem;
+      padding: 0.65rem 0.8rem;
+      font-size: max(1rem, 1em);
+      background: var(--branco);
+      border: 2px solid var(--borda-campo);
+      border-radius: 0.6rem;
+    }
+
+    /* A dica faz o papel do nome do campo: precisa de contraste de texto. */
+    ::placeholder {
+      color: var(--borda-campo);
+      opacity: 1;
+    }
+
+    select:has(option[value=""]:checked) {
+      color: var(--borda-campo);
+    }
+
+    option {
+      color: var(--azul);
+    }
+
+    /* Seta própria, maior e afastada da borda. A cor do traço é a de --azul. */
+    select {
+      appearance: none;
+      padding-inline-end: 3.5rem;
+      background: var(--branco)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e124d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E")
+        no-repeat right 1.1rem center / 1.5rem;
+      cursor: pointer;
+    }
+
+    @media (forced-colors: active) {
+      select {
+        appearance: auto;
+        padding-inline-end: 0.8rem;
+        background-image: none;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    /* O anel de foco cobre a borda do campo, sem espaço entre os dois. */
+    :where(input, select, textarea):focus-visible {
+      outline: 3px solid var(--foco);
+      outline-offset: -2px;
+      border-color: var(--foco);
+    }
+
+    [aria-invalid="true"] {
+      border-color: var(--erro);
+      outline-color: var(--erro);
+    }
+  }
+
+  .campo__erro {
+    color: var(--erro);
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    &:empty {
+      display: none;
+    }
+
+    &::before {
+      content: "⚠ " / "";
+    }
+  }
+
+  .armadilha {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+  }
+
+  .formulario__verificacao:empty {
+    display: none;
+  }
+
+  .formulario__privacidade {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .formulario__estado {
+    font-weight: 700;
+
+    &:empty {
+      position: absolute;
+    }
+  }
+
+  .formulario__estado--erro {
+    color: var(--erro);
+  }
+
+  /* Rodapé */
+  .rodape {
+    padding-block: 3.5rem 2rem;
+    border-block-start: 6px solid var(--amarelo);
+    font-size: 0.95rem;
+  }
+
+  .rodape__grade {
+    display: grid;
+    gap: 2.5rem;
+
+    > div > * + * {
+      margin-block-start: 1rem;
+    }
+
+    @media (min-width: 48rem) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .rodape__links {
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: inline-block;
+      padding-block: 0.3rem;
+
+      &:hover {
+        color: var(--amarelo);
+      }
+    }
+  }
+
+  .rodape__direitos {
+    margin-block-start: 2.5rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Transição entre páginas: melhoria progressiva. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
