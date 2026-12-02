@@ -1340,8 +1340,8 @@
     margin-block-start: 0.75rem;
   }
 
-  /* Ícone do LinkedIn (src/assets/imagens/linkedin-icon.svg): amarelo da marca,
-     que vira azul quando o botão se enche de branco. */
+  /* Ícone do LinkedIn (src/assets/imagens/linkedin-icon.svg): a cor vem do próprio
+     arquivo (branco) e vira azul quando o botão se enche de branco. */
   .botao__icone {
     display: inline-flex;
     flex: none;
