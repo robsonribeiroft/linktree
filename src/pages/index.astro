@@ -25,7 +25,7 @@ const miniatura = await recorte.webp({ quality: 40 }).toBuffer();
 const fundoFoto = `background: rgb(${r} ${g} ${b}) url(data:image/webp;base64,${miniatura.toString("base64")}) center / cover`;
 ---
 
-<Base titulo="Vitória Lisboa | Psicóloga: supervisão, perícia e avaliação" descricao={SITE.descricao} abertura="marca">
+<Base titulo="Vitória Lisboa | Psicóloga em Fortaleza: perícia e supervisão" descricao={SITE.descricao} abertura="marca">
   <section id="inicio" class="abertura abertura--inicio fundo-azul" aria-labelledby="inicio-titulo">
     <img class="grafismo grafismo--abertura" src={grafismoSobreAzul} alt="" width="900" height="986" loading="lazy" decoding="async" fetchpriority="low" />
     <div class="contenedor abertura__grade">
