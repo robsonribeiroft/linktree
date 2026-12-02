@@ -717,12 +717,37 @@
       font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
     }
 
-    /* A foto cede espaço para que o conteúdo caiba na tela. */
+    /* Na tela larga, a foto cede espaço para que o conteúdo caiba. */
     .abertura__foto {
-      inline-size: clamp(8rem, calc((100svh - 40rem) * 0.8), 20rem);
-
       @media (min-width: 60rem) {
         inline-size: clamp(14rem, calc((100svh - 13rem) * 0.8), 24rem);
+      }
+    }
+
+    /* No celular, a foto ocupa todo o espaço que sobra entre o texto e a seta.
+       A célula é um contêiner de tamanho: a altura que a grade lhe dá define a foto
+       (4:5), limitada pela largura disponível. */
+    @media (max-width: 59.99rem) {
+      > .abertura__grade {
+        grid-template-rows: auto minmax(7rem, 1fr);
+        align-content: stretch;
+      }
+
+      .descer {
+        margin-block-start: 1rem;
+      }
+
+      .abertura__foto {
+        container-type: size;
+        align-self: stretch;
+        inline-size: 100%;
+        min-block-size: 0;
+
+        img {
+          display: block;
+          margin-inline: auto;
+          inline-size: min(100cqi, 80cqb, 22rem);
+        }
       }
     }
   }
@@ -780,10 +805,6 @@
         line-height: 1.5;
       }
 
-      .abertura__foto {
-        inline-size: 6.5rem;
-      }
-
       .grafismo--abertura {
         inline-size: 15rem;
         inset-inline-end: -8rem;
@@ -794,6 +815,10 @@
 
   @media (max-width: 59.99rem) and (max-height: 38rem) {
     .abertura.abertura--inicio {
+      > .abertura__grade {
+        grid-template-rows: auto;
+      }
+
       .abertura__foto {
         display: none;
       }
