@@ -22,6 +22,9 @@ jobs:
       PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Histórico completo: o sitemap usa a data do último commit de cada página.
+          fetch-depth: 0
       - name: Conferir configuração do formulário
         run: |
           if [ -z "$PUBLIC_FORM_ENDPOINT" ] || [ -z "$PUBLIC_TURNSTILE_SITE_KEY" ]; then

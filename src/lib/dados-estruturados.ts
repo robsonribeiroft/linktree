@@ -7,7 +7,7 @@ const SITE_ID = `${SITE.url}/#site`;
 
 const absoluto = (c: string) => new URL(c, SITE.url).href;
 
-export function pessoa(servicos: Servico[]) {
+export function pessoa(servicos: Servico[], imagem?: string) {
   return {
     "@type": "Person",
     "@id": PESSOA,
@@ -16,6 +16,7 @@ export function pessoa(servicos: Servico[]) {
     jobTitle: SITE.titulacao,
     description: SITE.descricao,
     url: `${SITE.url}/`,
+    ...(imagem && { image: imagem }),
     sameAs: [SITE.linkedin],
     identifier: { "@type": "PropertyValue", propertyID: "CRP", value: "11/09635" },
     address: {

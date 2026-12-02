@@ -1,5 +1,6 @@
 ---
-import { Font } from "astro:assets";
+import { Font, getImage } from "astro:assets";
+import foto from "../assets/imagens/vitoria-lisboa.jpg";
 import "../styles/global.css";
 import Cabecalho from "../components/Cabecalho.astro";
 import Contato from "../components/Contato.astro";
@@ -35,9 +36,11 @@ const {
 const canonica = new URL(Astro.url.pathname, SITE.url).href;
 const imagemAbsoluta = new URL(imagem, SITE.url).href;
 const servicos = await listarServicos();
+// Foto da pessoa para os dados estruturados (Person.image): arquivo com hash, gerado uma vez.
+const fotoPessoa = await getImage({ src: foto, width: 900, height: 1200, format: "jpeg", fit: "cover", position: "top" });
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
-  "@graph": [pessoa(servicos), website(), ...grafo],
+  "@graph": [pessoa(servicos, new URL(fotoPessoa.src, SITE.url).href), website(), ...grafo],
 }).replace(/</g, "\\u003c");
 
 // Pré-carrega as próximas páginas quando a pessoa demonstra intenção de clicar.
