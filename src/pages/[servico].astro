@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
 import Ficha from "../components/Ficha.astro";
-import grafismo from "../assets/imagens/grafismo-sobre-azul.webp";
+import grafismo from "../assets/imagens/grafismo-sobre-azul.svg?url";
 import { paginaDeServico } from "../lib/dados-estruturados";
 import { listarServicos, type Servico } from "../lib/servicos";
 
@@ -34,7 +33,7 @@ const indice = [
   abertura="azul"
 >
   <section id="apresentacao" class="abertura abertura--servico fundo-azul" aria-labelledby="titulo">
-    <Image class="grafismo grafismo--servico" src={grafismo} alt="" widths={[360, 520, 760, 900]} sizes="(min-width: 60rem) 32rem, 18rem" quality={55} loading="eager" />
+    <img class="grafismo grafismo--servico" src={grafismo} alt="" width="900" height="986" loading="lazy" decoding="async" fetchpriority="low" />
     <div class="contenedor">
       <div class="abertura__texto">
         <nav class="trilha" aria-label="Você está em">

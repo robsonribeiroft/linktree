@@ -945,6 +945,30 @@
     }
   }
 
+  /* Fade quando a imagem termina de carregar (src/layouts/Base.astro marca com .pronto).
+     Só com JavaScript ligado, para nunca deixar o grafismo invisível. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    img.grafismo {
+      opacity: 0;
+      transition: opacity 0.8s ease-out;
+
+      &.pronto {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Economia de dados: sem display, a imagem lazy não é baixada. */
+  html[data-economia] .grafismo {
+    display: none;
+  }
+
+  @media (prefers-reduced-data: reduce) {
+    .grafismo {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .grafismo {
@@ -1520,9 +1544,48 @@
 
   /* Rodapé */
   .rodape {
+    position: relative;
+    overflow: clip;
     padding-block: 3.5rem 2rem;
     border-block-start: 6px solid var(--amarelo);
     font-size: 0.95rem;
+  }
+
+  /* O texto fica acima do grafismo, que sangra pela borda de baixo e só ocupa
+     áreas vazias (conferido em cada largura). */
+  .rodape > .contenedor {
+    position: relative;
+    z-index: 1;
+  }
+
+  .grafismo--rodape {
+    inline-size: 13rem;
+    inset-inline-end: -4rem;
+    inset-block-end: -5.5rem;
+  }
+
+  /* Celulares muito estreitos: menor, para não encostar nos links. */
+  @media (max-width: 23.99rem) {
+    .grafismo--rodape {
+      inline-size: 11rem;
+    }
+  }
+
+  /* Duas colunas: o grafismo vai para o espaço vazio entre o endereço e os links. */
+  @media (min-width: 48rem) {
+    .grafismo--rodape {
+      inset-inline-start: 44%;
+      inset-inline-end: auto;
+      translate: -50% 0;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grafismo--rodape {
+      inline-size: clamp(16rem, 24vw, 24rem);
+      inset-inline-start: 43%;
+      inset-block-end: -9rem;
+    }
   }
 
   .rodape__grade {

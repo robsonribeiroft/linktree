@@ -1,11 +1,13 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { readFile } from "node:fs/promises";
+import { Picture } from "astro:assets";
+import sharp from "sharp";
 import Base from "../layouts/Base.astro";
 import BotaoWhatsapp from "../components/BotaoWhatsapp.astro";
 import Ficha from "../components/Ficha.astro";
 import foto from "../assets/imagens/vitoria-lisboa.jpg";
-import grafismoSobreAzul from "../assets/imagens/grafismo-sobre-azul.webp";
-import grafismoSobreClaro from "../assets/imagens/grafismo-sobre-claro.webp";
+import grafismoSobreAzul from "../assets/imagens/grafismo-sobre-azul.svg?url";
+import grafismoSobreClaro from "../assets/imagens/grafismo-sobre-claro.svg?url";
 import logoBranca from "../assets/imagens/logo-branca.svg?url";
 import { SITE } from "../config/site";
 import { caminho, conteudoPagina, listarServicos } from "../lib/servicos";
@@ -14,11 +16,18 @@ const servicos = await listarServicos();
 const cursos = servicos.find((s) => s.id === "cursos-e-palestras")!;
 const sobre = await conteudoPagina("sobre");
 const trajetoria = await conteudoPagina("trajetoria");
+
+// Enquanto a foto não chega (conexão lenta), aparece uma versão minúscula e borrada
+// dela, com o mesmo recorte: cerca de 400 bytes dentro do próprio HTML.
+const recorte = sharp(await readFile("src/assets/imagens/vitoria-lisboa.jpg")).resize(12, 15, { fit: "cover", position: "top" });
+const { r, g, b } = (await recorte.clone().stats()).dominant;
+const miniatura = await recorte.webp({ quality: 40 }).toBuffer();
+const fundoFoto = `background: rgb(${r} ${g} ${b}) url(data:image/webp;base64,${miniatura.toString("base64")}) center / cover`;
 ---
 
 <Base titulo="Vitória Lisboa | Psicóloga: supervisão, perícia e avaliação" descricao={SITE.descricao} abertura="marca">
   <section id="inicio" class="abertura abertura--inicio fundo-azul" aria-labelledby="inicio-titulo">
-    <Image class="grafismo grafismo--abertura" src={grafismoSobreAzul} alt="" widths={[360, 520, 760, 900]} sizes="(min-width: 60rem) 36rem, 18rem" quality={55} loading="eager" fetchpriority="low" />
+    <img class="grafismo grafismo--abertura" src={grafismoSobreAzul} alt="" width="900" height="986" loading="lazy" decoding="async" fetchpriority="low" />
     <div class="contenedor abertura__grade">
       <div class="abertura__texto">
         <img class="abertura__marca" src={logoBranca} alt="Vitória Lisboa, CRP 11/09635" width="416" height="77" />
@@ -40,7 +49,7 @@ const trajetoria = await conteudoPagina("trajetoria");
           src={foto}
           alt="Vitória Lisboa sorrindo em uma área arborizada"
           widths={[320, 480, 600, 720]}
-          sizes="(min-width: 60rem) 24rem, 14rem"
+          sizes="(min-width: 60rem) 24rem, 16rem"
           width={720}
           height={900}
           fit="cover"
@@ -50,6 +59,7 @@ const trajetoria = await conteudoPagina("trajetoria");
           quality={60}
           loading="eager"
           fetchpriority="high"
+          style={fundoFoto}
         />
       </div>
     </div>
@@ -99,7 +109,7 @@ const trajetoria = await conteudoPagina("trajetoria");
   </section>
 
   <section id="sobre" class="secao sobre" aria-labelledby="sobre-titulo">
-    <Image class="grafismo grafismo--sobre" src={grafismoSobreClaro} alt="" widths={[300, 520]} sizes="18rem" quality={55} loading="lazy" />
+    <img class="grafismo grafismo--sobre" src={grafismoSobreClaro} alt="" width="900" height="986" loading="lazy" decoding="async" />
     <div class="contenedor sobre__grade">
       <div class="texto">
         <h2 id="sobre-titulo">{sobre.dados.titulo}</h2>
