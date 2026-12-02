@@ -717,12 +717,37 @@
       font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
     }
 
-    /* A foto cede espaço para que o conteúdo caiba na tela. */
+    /* Na tela larga, a foto cede espaço para que o conteúdo caiba. */
     .abertura__foto {
-      inline-size: clamp(8rem, calc((100svh - 40rem) * 0.8), 20rem);
-
       @media (min-width: 60rem) {
         inline-size: clamp(14rem, calc((100svh - 13rem) * 0.8), 24rem);
+      }
+    }
+
+    /* No celular, a foto ocupa todo o espaço que sobra entre o texto e a seta.
+       A célula é um contêiner de tamanho: a altura que a grade lhe dá define a foto
+       (4:5), limitada pela largura disponível. */
+    @media (max-width: 59.99rem) {
+      > .abertura__grade {
+        grid-template-rows: auto minmax(7rem, 1fr);
+        align-content: stretch;
+      }
+
+      .descer {
+        margin-block-start: 1rem;
+      }
+
+      .abertura__foto {
+        container-type: size;
+        align-self: stretch;
+        inline-size: 100%;
+        min-block-size: 0;
+
+        img {
+          display: block;
+          margin-inline: auto;
+          inline-size: min(100cqi, 80cqb, 22rem);
+        }
       }
     }
   }
@@ -780,10 +805,6 @@
         line-height: 1.5;
       }
 
-      .abertura__foto {
-        inline-size: 6.5rem;
-      }
-
       .grafismo--abertura {
         inline-size: 15rem;
         inset-inline-end: -8rem;
@@ -794,6 +815,10 @@
 
   @media (max-width: 59.99rem) and (max-height: 38rem) {
     .abertura.abertura--inicio {
+      > .abertura__grade {
+        grid-template-rows: auto;
+      }
+
       .abertura__foto {
         display: none;
       }
@@ -917,6 +942,30 @@
       inline-size: 18rem;
       inset-inline-end: -4rem;
       inset-block-start: -14rem;
+    }
+  }
+
+  /* Fade quando a imagem termina de carregar (src/layouts/Base.astro marca com .pronto).
+     Só com JavaScript ligado, para nunca deixar o grafismo invisível. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    img.grafismo {
+      opacity: 0;
+      transition: opacity 0.8s ease-out;
+
+      &.pronto {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Economia de dados: sem display, a imagem lazy não é baixada. */
+  html[data-economia] .grafismo {
+    display: none;
+  }
+
+  @media (prefers-reduced-data: reduce) {
+    .grafismo {
+      display: none;
     }
   }
 
@@ -1495,9 +1544,48 @@
 
   /* Rodapé */
   .rodape {
+    position: relative;
+    overflow: clip;
     padding-block: 3.5rem 2rem;
     border-block-start: 6px solid var(--amarelo);
     font-size: 0.95rem;
+  }
+
+  /* O texto fica acima do grafismo, que sangra pela borda de baixo e só ocupa
+     áreas vazias (conferido em cada largura). */
+  .rodape > .contenedor {
+    position: relative;
+    z-index: 1;
+  }
+
+  .grafismo--rodape {
+    inline-size: 13rem;
+    inset-inline-end: -4rem;
+    inset-block-end: -5.5rem;
+  }
+
+  /* Celulares muito estreitos: menor, para não encostar nos links. */
+  @media (max-width: 23.99rem) {
+    .grafismo--rodape {
+      inline-size: 11rem;
+    }
+  }
+
+  /* Duas colunas: o grafismo vai para o espaço vazio entre o endereço e os links. */
+  @media (min-width: 48rem) {
+    .grafismo--rodape {
+      inset-inline-start: 44%;
+      inset-inline-end: auto;
+      translate: -50% 0;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .grafismo--rodape {
+      inline-size: clamp(16rem, 24vw, 24rem);
+      inset-inline-start: 43%;
+      inset-block-end: -9rem;
+    }
   }
 
   .rodape__grade {

@@ -51,6 +51,12 @@ const especulacao = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Economia de dados: com Save-Data ligado ou conexão 2G/3G, os grafismos, que são
+         só decorativos, nem chegam a ser baixados (as imagens são lazy; ver global.css). -->
+    <script is:inline>
+      const c = navigator.connection;
+      if (c && (c.saveData || /^(slow-)?[23]g$/.test(c.effectiveType))) document.documentElement.dataset.economia = "";
+    </script>
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
     <meta name="robots" content={indexar ? "index, follow, max-image-preview:large" : "noindex"} />
@@ -85,5 +91,13 @@ const especulacao = JSON.stringify({
       <Contato servico={servico} mensagemWhatsapp={mensagemWhatsapp} />
     </main>
     <Rodape />
+    <script>
+      // Os grafismos entram com um fade quando terminam de carregar, em vez de aparecerem de uma vez.
+      for (const img of document.querySelectorAll<HTMLImageElement>("img.grafismo")) {
+        const mostrar = () => img.classList.add("pronto");
+        if (img.complete && img.naturalWidth) mostrar();
+        else img.addEventListener("load", mostrar, { once: true });
+      }
+    </script>
   </body>
 </html>

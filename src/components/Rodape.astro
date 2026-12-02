@@ -1,4 +1,5 @@
 ---
+import grafismo from "../assets/imagens/grafismo-sobre-azul.svg?url";
 import logo from "../assets/imagens/logo-branca.svg?url";
 import { SITE } from "../config/site";
 import { caminho, listarServicos } from "../lib/servicos";
@@ -8,6 +9,7 @@ const ano = new Date().getFullYear();
 ---
 
 <footer class="rodape fundo-azul">
+  <img class="grafismo grafismo--rodape" src={grafismo} alt="" width="900" height="986" loading="lazy" decoding="async" />
   <div class="contenedor rodape__grade">
     <div>
       <img src={logo} alt="" width="240" height="44" loading="lazy" />
